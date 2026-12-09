@@ -1,25 +1,37 @@
-NAME := libhash_table.a
+NAME := libhash.a
 
 CC := cc
-CFLAGS := -Wall -Werror -Wextra -g -fsanitize=address
 
-SRC_DIR := ./src
+BASE_FLAGS := -Wall -Werror -Wextra -pedantic 
+CFLAGS := $(BASE_FLAGS) -O2
+DEBUG_FLAGS := $(BASE_FLAGS) -g3 -Og -fsanitize=address,undefined
+
+SRCS_DIR := ./src
 BUILD_DIR := ./build
 
-SRCS := $(shell find $(SRC_DIRS) -name '*.c')
-OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
+SRCS := $(shell find $(SRCS_DIR) -name '*.c')
+OBJS := $(SRCS:$(SRCS_DIR)/%.c=$(BUILD_DIR)/%.o)
+
+all: $(NAME)
+
+debug: CFLAGS = $(DEBUG_FLAGS)
+debug: fclean $(NAME)
+
+$(BUILD_DIR)/%.o: $(SRCS_DIR)/%.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR):
+	mkdir -p $@   
 
 $(NAME): $(OBJS)
 	ar rcs $@ $^
 
-$(BUILD_DIR)/%.c.o: %.c
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-.PHONY: clean
 clean:
 	rm -rf $(BUILD_DIR)
+
 fclean: clean
 	rm -rf $(NAME)
 
 re: fclean all
+
+.PHONY: clean

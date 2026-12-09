@@ -12,7 +12,10 @@ typedef struct item {
 typedef struct table {
   size_t size;
   int count;
-  t_item **table;
+  t_item **items;
 } HashTable;
+
+HashTable *CreateHashTable();
+void ClearTable(HashTable *ht);
 
 #endif // HASH_TABLE_H
