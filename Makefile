@@ -4,7 +4,7 @@ CC := cc
 
 BASE_FLAGS := -Wall -Werror -Wextra -pedantic 
 CFLAGS := $(BASE_FLAGS) -O2
-DEBUG_FLAGS := $(BASE_FLAGS) -g3 -Og -fsanitize=address,undefined
+DEBUG_FLAGS := $(BASE_FLAGS) -g3 -g -Og -fsanitize=address,undefined
 
 SRCS_DIR := ./src
 BUILD_DIR := ./build
