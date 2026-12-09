@@ -33,3 +33,13 @@ void ClearTable(HashTable *ht) {
   }
   free(ht);
 }
+
+int Hash(const char *s, const int a, const int m) {
+  long hash = 0;
+  const size_t s_len = strlen(s);
+  for (size_t i = 0; i < s_len; i++) {
+    hash = hash * a + (unsigned char)s[i];
+    hash = hash % m;
+  }
+  return (int)hash;
+}

@@ -1,6 +1,7 @@
 #ifndef HASH_TABLE_H
 #define HASH_TABLE_H
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -17,5 +18,6 @@ typedef struct table {
 
 HashTable *CreateHashTable();
 void ClearTable(HashTable *ht);
+int Hash(const char *s, const int a, const int m);
 
 #endif // HASH_TABLE_H
